@@ -12,7 +12,7 @@
 1. Upload the **no-music version**, then add "Closer" from the app's own music library:
    - Instagram personal or creator account: Add audio
    - YouTube Shorts: Add sound
-   - **Set the song start to 2:52.** The video was cut from that exact point, so the beats line up.
+   - **Set the song start to about 0:30–0:31.** From there, the song's bass chorus hits on the logo at 20s and the drop lands at 40s, just like the edited version. Nudge the start by ear until the logo hits on the bass.
 2. For **paid ads or business accounts**, use a royalty-free song at **95 BPM**, for example from the YouTube Audio Library (free). Ask me and I can create an original 95 BPM track so you own the music.
 
 ## 2. Copy-paste captions

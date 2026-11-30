@@ -45,10 +45,27 @@ const CUTS: { k: SceneKey; flash: number; leak?: boolean }[] = [
   { k: "cta", flash: 0.8, leak: true },
 ];
 
+/**
+ * Drum hits in the opening synth drop (beats 0-32): kick on beat 1 and the "and" of 3,
+ * clap on beats 2 and 4. Returns decaying envelopes (1 on the hit).
+ */
+const openingHits = (frame: number) => {
+  const b = fb(frame);
+  if (b >= S.logo[0]) return { kick: 0, snare: 0 };
+  const env = (at: number) => (b >= at ? Math.exp(-(b - at) * 6) : 0);
+  const bar = Math.floor(b / 4) * 4;
+  const kick = Math.max(env(bar), env(bar + 2.5), env(bar - 1.5));
+  const snare = Math.max(env(bar + 1), env(bar + 3), env(bar - 1));
+  return { kick, snare };
+};
+
 /** Energy envelope used for bloom / aberration, following the song's sections. */
 const energy = (frame: number) => {
   const b = fb(frame);
-  if (b < S.logo[0]) return 0.15 + 0.12 * beatPulse(frame, 4, 3);
+  if (b < S.logo[0]) {
+    const h = openingHits(frame);
+    return 0.3 + 0.45 * h.kick + 0.15 * h.snare;
+  }
   if (b < S.rocket[0]) return 0.35 + 0.35 * beatPulse(frame, 1, 6);
   if (b < S.more[0]) return 0.45 + 0.15 * beatPulse(frame, 0.5, 6);
   if (b < 96) return 0.4 + 0.45 * beatPulse(frame, 4, 4) + 0.25 * beatPulse(frame, 2, 7, 1);
@@ -132,13 +149,15 @@ export const Promo: React.FC<{ music: boolean; bloom?: number }> = ({ music, blo
     return d >= 0 && d < 8 ? Math.max(m, Math.pow(1 - d / 8, 2) * c.flash) : m;
   }, 0);
   const flash = CUTS.reduce((m, c) => Math.max(m, flashAmount(frame, sceneStart(c.k), c.flash > 0.9 ? 12 : 7, 2) * c.flash), 0);
+  const hits = openingHits(frame);
+  const bump = hits.kick * 0.024 + hits.snare * 0.009;
   const leak = CUTS.filter((c) => c.leak).reduce((m, c) => {
     const d = (frame - sceneStart(c.k) + 6) / (BEAT_F * 3);
     return d > 0 && d < 1 ? d : m;
   }, 0);
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink }}>
-      <AbsoluteFill style={{ scale: `${1 + punch * 0.07}`, filter: punch > 0.02 ? `blur(${punch * 7}px)` : undefined }}>
+      <AbsoluteFill style={{ scale: `${1 + punch * 0.07 + bump}`, filter: punch > 0.02 ? `blur(${punch * 7}px)` : undefined }}>
         {tex ? (
           <ThreeCanvas width={width} height={height} camera={{ position: [0, 0, 10], fov: 40 }} gl={{ antialias: false, powerPreference: "high-performance" }}>
             <World frame={frame} tex={tex} bloom={bloom} />
@@ -146,10 +165,11 @@ export const Promo: React.FC<{ music: boolean; bloom?: number }> = ({ music, blo
         ) : null}
       </AbsoluteFill>
       <Vignette strength={0.72} />
-      <AbsoluteFill style={{ scale: `${1 + punch * 0.04}` }}>{Text ? <Text lf={lf} /> : null}</AbsoluteFill>
+      <AbsoluteFill style={{ scale: `${1 + punch * 0.04 + bump * 0.35}` }}>{Text ? <Text lf={lf} /> : null}</AbsoluteFill>
       <BrandBadge frame={frame} />
       <LightLeak p={leak} />
       <Flash amount={flash} />
+      <Flash amount={hits.kick * 0.07} color="#ffd9b8" />
       <Grain frame={frame} opacity={0.08} />
       {music ? <Audio src={staticFile("audio/closer_cut.wav")} /> : null}
     </AbsoluteFill>

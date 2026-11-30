@@ -12,7 +12,7 @@ Facebook Reels and WhatsApp Status.
 
 | Time | Music | Scene |
 |---|---|---|
-| 0–5 s | calm bridge | Hook: "Is your business ONLINE yet?" + 3D `#` powers on |
+| 0–5 s | synth drop (energetic opening) | Hook: "Is your business ONLINE yet?" + 3D `#` powers on |
 | 5–10 s | | Search on a 3D phone: "Can they FIND YOU?" |
 | 10–20 s | | Journey: Idea → Design → Develop → Launch → Grow |
 | 20.2 s | **bass chorus hits** | 3D **#wood solutions** logo slam |
@@ -29,11 +29,9 @@ All timing lives in `src/timing.ts` (beat grid). Scenes are in `src/scenes/`.
 
 ```bash
 npm i
-# 1) Recreate the music cut (needs your own copy of the instrumental):
-mkdir -p public/audio
-# (trim inside the filter so the fades use the new 0-based timestamps)
-ffmpeg -i "<your instrumental file>" -af "atrim=start=172.065:duration=62,asetpts=PTS-STARTPTS,volume=-1dB,afade=t=in:st=0:d=0.03,afade=t=out:st=60.75:d=1.25" \
-  -ar 48000 -c:a pcm_s16le public/audio/closer_cut.wav
+# 1) Recreate the music edit (needs your own copy of the instrumental):
+#    0-20 s = synth drop (track 2:31.9), then the final chorus -> drop -> ending (track 3:12.2)
+scripts/make-audio.sh "<your instrumental file>"
 # 2) Render (any Chrome/Chromium works; pass its path):
 npx remotion render Promo out/wood-solutions-promo.mp4 --gl=angle --crf=17 \
   --audio-codec=aac --audio-bitrate=320k --browser-executable=/path/to/chrome-headless-shell
