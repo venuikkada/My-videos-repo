@@ -171,7 +171,7 @@ export const Promo: React.FC<{ music: boolean; bloom?: number }> = ({ music, blo
       <Flash amount={flash} />
       <Flash amount={hits.kick * 0.07} color="#ffd9b8" />
       <Grain frame={frame} opacity={0.08} />
-      {music ? <Audio src={staticFile("audio/closer_cut.wav")} /> : null}
+      {music ? <Audio src={staticFile("music/wood-theme.wav")} /> : null}
     </AbsoluteFill>
   );
 };

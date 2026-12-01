@@ -1,19 +1,15 @@
 # Posting guide — #wood solutions promo video
 
-## 1. Music copyright (read this first)
+## 1. Music: original and copyright-safe ✅
 
-"Closer" (The Chainsmokers) is owned by a record label. If the song is **inside** your uploaded video:
+The background music is an **original track made for this video** (not a copied song). So:
 
-- **YouTube Shorts:** a copyright claim (Content ID) is very likely. The video may be blocked in some countries, and any earnings go to the label. You cannot use it in Google Ads.
-- **Instagram / Facebook business accounts:** the sound is often muted or the reel is blocked. Paid "Boost" is rejected.
+- No copyright claims on YouTube Shorts.
+- No muted Reels on Instagram or Facebook. Business accounts are fine too.
+- You **can** use it for paid Boost and ads.
+- Upload the video **as it is**. Don't add another song in-app, because the beat-sync would be lost.
 
-**Safe ways that keep the beat sync:**
-
-1. Upload the **no-music version**, then add "Closer" from the app's own music library:
-   - Instagram personal or creator account: Add audio
-   - YouTube Shorts: Add sound
-   - **Set the song start to about 0:30–0:31.** From there, the song's bass chorus hits on the logo at 20s and the drop lands at 40s, just like the edited version. Nudge the start by ear until the logo hits on the bass.
-2. For **paid ads or business accounts**, use a royalty-free song at **95 BPM**, for example from the YouTube Audio Library (free). Ask me and I can create an original 95 BPM track so you own the music.
+You also get the music as a separate file (`wood-solutions-theme.mp3`). Use it as your brand sound in future videos, on WhatsApp Status, or as an intro or outro on your YouTube channel.
 
 ## 2. Copy-paste captions
 
@@ -51,7 +47,7 @@
 - **Google Business Profile:** add the video to your profile.
 - **Offline:** print a small flyer with a QR code to your WhatsApp (₹1–2 per print) and hand it to shops in busy markets.
 
-**Paid (only after free posting works, and only with royalty-free music):**
+**Paid (only after free posting works):**
 - Instagram Boost at ₹200–300 a day for 5 days (₹1,000–1,500 total)
 - Location: Hyderabad
 - Age: 25–55
@@ -68,11 +64,9 @@
 
 ## 5. Next steps
 
-1. Download both versions: with music and without music.
-2. Choose your music route (section 1).
-3. Post on YouTube Shorts, Instagram, Facebook and WhatsApp Status on the same day.
-4. Send it personally to 20 businesses a day for 7 days, and note how many enquiries you get.
-5. Ask me for:
-   - an original 95 BPM track
+1. Download the video (with the original music).
+2. Post on YouTube Shorts, Instagram, Facebook and WhatsApp Status on the same day.
+3. Send it personally to 20 businesses a day for 7 days, and note how many enquiries you get.
+4. Ask me for:
    - 15-second single-service versions
    - a Telugu or Hindi version

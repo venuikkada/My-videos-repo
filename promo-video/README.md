@@ -25,14 +25,23 @@ Facebook Reels and WhatsApp Status.
 
 All timing lives in `src/timing.ts` (beat grid). Scenes are in `src/scenes/`.
 
+## Music (original, royalty-free)
+
+`public/music/wood-theme.wav` is an original track composed in code for this video
+(`scripts/compose-music.py`: 95 BPM, F minor, Fm–Db–Ab–Eb, own melody, drums, sound effects).
+Every kick, impact and whoosh sits on the same beat grid as the visuals. No third-party
+music is used, so it is safe for YouTube, Instagram, Facebook and paid ads.
+
+```bash
+pip install numpy scipy soundfile pedalboard pyloudnorm
+python3 scripts/compose-music.py public/music/wood-theme.wav   # deterministic, ~15 s
+```
+
 ## Re-render
 
 ```bash
 npm i
-# 1) Recreate the music edit (needs your own copy of the instrumental):
-#    0-20 s = synth drop (track 2:31.9), then the final chorus -> drop -> ending (track 3:12.2)
-scripts/make-audio.sh "<your instrumental file>"
-# 2) Render (any Chrome/Chromium works; pass its path):
+# Render (any Chrome/Chromium works; pass its path):
 npx remotion render Promo out/wood-solutions-promo.mp4 --gl=angle --crf=17 \
   --audio-codec=aac --audio-bitrate=320k --browser-executable=/path/to/chrome-headless-shell
 # Version without music (for adding licensed / royalty-free music in-app):
@@ -46,8 +55,8 @@ Other scripts:
 - `node scripts/make-glyphs.mjs` — rebuilds 3D letter shapes (`src/data/glyphs.json`).
 - `scripts/stills.sh "0,300,600" name` — renders preview stills + contact sheet.
 
-## Music copyright
+## Optional: "Closer" edit
 
-The soundtrack is "Closer" (The Chainsmokers ft. Halsey) instrumental — a copyrighted
-song. It is not included in this repository. See the posting notes in the chat for
-how to publish safely (in-app music picker, or a royalty-free track at 95 BPM).
+An earlier version used an edit of "Closer" (The Chainsmokers) — a copyrighted song, not
+included here. `scripts/make-audio.sh <instrumental>` rebuilds that edit into
+`public/audio/closer_cut.wav` if you own a licence; point `<Audio>` in `src/Promo.tsx` at it.
