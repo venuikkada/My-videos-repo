@@ -111,6 +111,14 @@
       "skillPath": "skills/remotion-upgrade/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
+    },
+    "video-shotcraft": {
+      "commit": "ab34074c46f78e9bce3ea8455203d5c684f136eb",
+      "computedHash": "160b13d6af33fc1dc6bb92bc3ce487e76cf646dcc5b8657a8e597673c5b1d005",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "Vincentwei1021/video-shotcraft",
+      "sourceType": "github"
     }
   },
   "version": 2
